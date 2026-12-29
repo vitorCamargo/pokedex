@@ -6,6 +6,8 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves the project at /<repository name>/.
+  base: '/pokedex/',
   plugins: [
     vue(),
     vueDevTools(),

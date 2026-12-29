@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import PokeballLoader from '@/components/PokeballLoader.vue'
 import { useRequest } from '@/composables/useRequest'
 import { getInk, TYPE_COLORS } from '@/constants/typeColors'
 import { getPokemon } from '@/services/pokeapi'
@@ -20,7 +21,7 @@ const theme = computed(() => {
 <!-- Placeholder: shows the composable working. The real page comes in stage 5. -->
 <template>
   <main :style="theme">
-    <p v-if="loading">Loading…</p>
+    <PokeballLoader v-if="loading" />
     <p v-else-if="error" role="alert">{{ error.message }}</p>
     <h1 v-else-if="pokemon">{{ pokemon.name }}</h1>
     <p v-if="form">Form: {{ form }}</p>

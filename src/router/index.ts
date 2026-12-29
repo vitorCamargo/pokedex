@@ -16,6 +16,8 @@ const router = createRouter({
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),
+      // Temporary: `?pokemon=143` shows a given Pokémon, to review its position.
+      props: (route) => ({ pokemonId: Number(route.query.pokemon) || undefined }),
     },
   ],
 })
